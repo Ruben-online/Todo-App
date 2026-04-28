@@ -1,0 +1,16 @@
+import {create} from "zustand";
+import {devtools} from "zustand/middleware";
+
+type Menu={active:string};
+
+type MenuState={
+  menu:Menu;
+  setActive:(active:string)=>void;
+};
+
+export const useMenuStore=create<MenuState>()(
+  devtools((set)=>({
+    menu:{active:"tasks"},
+    setActive:(active)=>set((state)=>({menu:{...state.menu,active}}),false,"setActive"),
+  }),{name:"menu-store"})
+);
