@@ -1,37 +1,29 @@
-import './App.scss'
-import Menu from './components/menu/menu'
-import Item from './components/item/item'
-import FormTaskAndGoal from './components/form/form'
-import AddingMobileButton from './components/addingmobilebutton/addingmobilebutton'
+import './App.scss';
+import Menu from './components/menu/menu';
+import Item from './components/item/item';
+import FormTaskAndGoal from './components/form/form';
+import AddingMobileButton from './components/addingmobilebutton/addingmobilebutton';
 
-import Row from 'react-bootstrap/Row'
-import Col from 'react-bootstrap/Col'
-import Container from 'react-bootstrap/Container'
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
+import Container from 'react-bootstrap/Container';
 
-import { useTaskStore } from './store/taskStore'
-import { useGoalStore } from './store/goalStore'
-import { useMenuStore } from './store/menuStore'
+import { useTaskStore } from './store/taskStore';
+import { useGoalStore } from './store/goalStore';
+import { useMenuStore } from './store/menuStore';
 
-import { useEffect } from 'react'
+import { useEffect } from 'react';
 
 function App() {
-  const tasks = useTaskStore((state) => state.tasks)
-  const goals = useGoalStore((state) => state.goals)
-  const activeMenu = useMenuStore((state) => state.menu.active)
+  const tasks = useTaskStore((state) => state.tasks);
+  const goals = useGoalStore((state) => state.goals);
+  const activeMenu = useMenuStore((state) => state.menu.active);
 
   useEffect(() => {
-    useTaskStore.getState().setTasks([
-      { id: 1, name: 'Tarea 1', description: 'Descripcion de la tarea 1', dueDate: '2024-12-31' },
-      { id: 2, name: 'Tarea 2', description: 'Descripcion de la tarea 2', dueDate: '2024-11-30' },
-    ])
-
-    useGoalStore.getState().setGoals([
-      { id: 1, name: 'Meta 1', description: 'Descripcion de la meta 1', dueDate: '2025-01-31' },
-      { id: 2, name: 'Meta 2', description: 'Descripcion de la meta 2', dueDate: '2025-02-28' },
-    ])
-
-    useMenuStore.getState().setActive('tasks')
-  }, [])
+    useTaskStore.getState().loadTasks();
+    useGoalStore.getState().loadGoals();
+    useMenuStore.getState().setActive("tasks");
+  }, []);
 
   return (
     <>
@@ -39,25 +31,21 @@ function App() {
 
       <Container fluid>
         <Row>
-
           <Col md={4} className="d-none d-md-block">
             <FormTaskAndGoal />
           </Col>
 
           <Col md={8} className="scrolling">
-            {activeMenu === 'tasks' &&
+            {activeMenu === "tasks" &&
               tasks.map((task) => (
-                <Item key={task.id} {...task} />
-              ))
-            }
+                <Item key={task._id} {...task} />
+              ))}
 
-            {activeMenu === 'goals' &&
+            {activeMenu === "goals" &&
               goals.map((goal) => (
-                <Item key={goal.id} {...goal} />
-              ))
-            }
+                <Item key={goal._id} {...goal} />
+              ))}
           </Col>
-
         </Row>
       </Container>
 
@@ -65,7 +53,7 @@ function App() {
         <AddingMobileButton />
       </div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
